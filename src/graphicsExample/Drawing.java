@@ -2,8 +2,6 @@ package graphicsExample;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.Polygon;
-
 import javax.swing.JComponent;
 
 public class Drawing extends JComponent {
@@ -18,16 +16,15 @@ public class Drawing extends JComponent {
     
     public void paintComponent (Graphics g) {
         super.paintComponent(g);
-        System.out.println ("Painting drawing");
         g.setColor(WALL_COLOR);
         g.fillRect(WALL_LEFT, WALL_TOP, WALL_WIDTH, WALL_HEIGHT);
         
-        Polygon p = new Polygon();
-        p.addPoint(WALL_LEFT, WALL_TOP);
-        p.addPoint(WALL_LEFT + WALL_WIDTH, WALL_TOP);
-        p.addPoint(ROOF_MIDDLE, ROOF_TOP);
-        g.setColor(Color.LIGHT_GRAY);
-        g.fillPolygon(p);    
+        // Polygon p = new Polygon();
+        // p.addPoint(WALL_LEFT, WALL_TOP);
+        // p.addPoint(WALL_LEFT + WALL_WIDTH, WALL_TOP);
+        // p.addPoint(ROOF_MIDDLE, ROOF_TOP);
+        // g.setColor(Color.LIGHT_GRAY);
+        // g.fillPolygon(p);    
 
     }
 }
