@@ -5,12 +5,9 @@
  */
 package wordle.controller;
 
-import java.awt.Color;
-import java.awt.Graphics;
-// import java.util.ArrayList;
-import javax.swing.JComponent;
 import java.awt.Font;
-import java.awt.FontMetrics; 
+import java.awt.Graphics;
+import javax.swing.JComponent;
 
 
 public class Display extends JComponent {
