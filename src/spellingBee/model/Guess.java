@@ -23,8 +23,9 @@ public class Guess {
     }
 
     public boolean submitGuess() {
-        if (currentGuess.isEmpty())
+        if (currentGuess.isEmpty()) {
             return false;
+        }
 
         String guess = currentGuess.toLowerCase();
         if (isValidSpellingBeeGuess(guess)) {
@@ -37,8 +38,9 @@ public class Guess {
 
     // === Validation ===
     public boolean isValidSpellingBeeGuess(String word) {
-        if (word == null || word.length() < 4)
+        if (word == null || word.length() < 4){
             return false;
+        }
 
         String lowerWord = word.toLowerCase();
         return lowerWord.contains(String.valueOf(centerLetter))
@@ -49,8 +51,9 @@ public class Guess {
 
     private boolean usesAllowedLetters(String word) {
         for (char c : word.toCharArray()) {
-            if (!allowedLetters.contains(c))
+            if (!allowedLetters.contains(c)){
                 return false;
+            }
         }
         return true;
     }

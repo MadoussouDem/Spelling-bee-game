@@ -2,8 +2,8 @@ package spellingBee;
 
 import javax.swing.*;
 
-import spellingBee.controller.SpellingBeeController;
 import spellingBee.model.Guess;
+import spellingBee.model.SpellingBeeController;
 import spellingBee.view.SpellingBeeView;
 
 import java.util.Set;
