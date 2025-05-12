@@ -1,4 +1,4 @@
-package spellingBee;
+package spellingBee.view;
 
 import javax.swing.*;
 import java.awt.*;

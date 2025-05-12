@@ -1,6 +1,9 @@
-package spellingBee;
+package spellingBee.controller;
 
 import java.util.Set;
+
+import spellingBee.model.Guess;
+import spellingBee.view.SpellingBeeView;
 
 public class SpellingBeeController {
     private final Guess guessModel;
@@ -21,7 +24,7 @@ public class SpellingBeeController {
         
         // Update UI with initial letters
         view.updateHoneycombLetters(letters, 'a');
-        view.updateCurrentGuess(""); // Initialize empty guess display
+        view.updateCurrentWord(""); // Initialize empty guess display
     }
 
     private void setupEventHandlers() {
@@ -53,14 +56,14 @@ public class SpellingBeeController {
         }
         
         // Reset for next guess
-        view.updateCurrentGuess("");
+        view.updateCurrentWord("");
     }
 
     // For keyboard input
     public void processLetterInput(char letter) {
         if (guessModel.getCurrentGuess().length() < 15) { // Reasonable length limit
             guessModel.addLetter(letter);
-            view.updateCurrentGuess(guessModel.getCurrentGuess());
+            view.updateCurrentWord(guessModel.getCurrentGuess());
         }
     }
 }
