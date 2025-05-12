@@ -1,4 +1,4 @@
-package spellingBee.view;
+/*package spellingBee.view;
 
 import javax.swing.*;
 import java.util.Set;
@@ -25,4 +25,4 @@ public class SpellingBeeDemo {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
-}
+}*/

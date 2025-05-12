@@ -1,8 +1,7 @@
-package spellingBee.controller;
+package spellingBee.model;
 
 import java.util.Set;
 
-import spellingBee.model.Guess;
 import spellingBee.view.SpellingBeeView;
 
 public class SpellingBeeController {
@@ -30,7 +29,7 @@ public class SpellingBeeController {
     private void setupEventHandlers() {
         view.setDeleteHandler(() -> {
             guessModel.deleteLastLetter();
-            view.updateCurrentGuess(guessModel.getCurrentGuess());
+            view.updateCurrentWord(guessModel.getCurrentGuess());
         });
 
         view.setSubmitHandler(() -> {
