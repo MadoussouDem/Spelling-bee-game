@@ -1,7 +1,8 @@
-package spellingBee.model;
+package spellingBee.controller;
 
 import java.util.Set;
 
+import spellingBee.model.Guess; 
 import spellingBee.view.SpellingBeeView;
 
 public class SpellingBeeController {
