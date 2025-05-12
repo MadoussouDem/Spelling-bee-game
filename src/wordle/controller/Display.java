@@ -11,6 +11,8 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import javax.swing.JComponent;
 
+import wordle.view.Letters;
+
 public class Display extends JComponent {
     private int displayX;
     private int displayY;
@@ -43,7 +45,10 @@ public class Display extends JComponent {
         this.vertiSpacing = 5;
     }
 
-    // private ArrayList<ArrayList<String>> listOfGuesses = new ArrayList<ArrayList<String>>(); 
+    /**
+     * paint the graphical interface specified 
+     */
+
     @Override
     public void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -104,7 +109,7 @@ public class Display extends JComponent {
             // Draw the letter
             g.drawString(letter, xPosition, yPosition);
             }
-        }
+    }
 
     /**
      * update the 2d arrays of characters and colours so that it reflects the guesses
@@ -115,25 +120,52 @@ public class Display extends JComponent {
      * update both letters n colours 
      */
 
-    public void updateCharNColour(String latestValidGuess){
-        // find the first empty row in the letterGrid 
+    public void updateCharNColour(String latestValidGuess){  // find the first empty row in the letterGrid 
         int row = findFirstEmptyRow(); 
 
-        // update the row in lettersGrid to reflect the latest valid guess 
-        // update the corresponding character colours in the colour grid 
-        if (row!=1 && row < lettersGrid.length){
+        // if the next empty row is valid
+        if (row!=-1 && row < lettersGrid.length){
+            // for every character in the latest valid guess, put it into the 2d lettersgrid 
+            // and update its associated colours in the 2d coloursgrid
             for (int i = 0; i < latestValidGuess.length(); i++) {
-                lettersGrid[row][i] = String.valueOf(latestValidGuess.charAt(i));
-                coloursGrid[row][i] = Color.LIGHT_GRAY;
+                String currentChar = String.valueOf(latestValidGuess.charAt(i));
+                Color charColour = currentCharColours(currentChar); 
+
+                lettersGrid[row][i] = currentChar; 
+                coloursGrid[row][i] = charColour;
             }
         }
-
-        repaint(); 
-    }
+        repaint();
+    } 
 
     /**
-     * find the first empty row which corresponds to the starting position of the next guess 
+     * convert the string representation of a color's name in Color Class into  an actual Color object 
+     * @param character the current character that we need to get the associated colour from 
      * @return
+     */
+    public Color currentCharColours(String character){
+        Letters lettersColours = new Letters(); 
+        // get the associated color from the Color class 
+        String colourName = lettersColours.getLetColor(character); 
+
+        Color colorObject;
+
+        if (colourName.equals("yellow")){
+            colorObject = Color.decode("#CDAF32"); 
+        }
+        else if (colourName.equals("green")){
+            colorObject = Color.decode("#6AA762"); 
+        }
+        // default to grey otherwise
+        else{
+            colorObject = Color.decode("#78787D"); 
+        }
+        
+        return colorObject; 
+    }
+    /**
+     * find the first empty row which corresponds to the starting position of the next guess 
+     * @return the index of the first empty row, defaults to -1 when no such rows found
      */
     public int findFirstEmptyRow(){
         for (int i = 0; i < lettersGrid.length; i++){

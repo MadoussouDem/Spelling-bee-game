@@ -9,8 +9,8 @@ public class Letters {
         characterColorMap = new HashMap<>();
         characterColorMap.put("a", "grey"); 
         characterColorMap.put("b", "grey"); 
-        characterColorMap.put("c", "grey"); 
-        characterColorMap.put("d", "grey"); 
+        characterColorMap.put("c", "yellow"); 
+        characterColorMap.put("d", "green"); 
         characterColorMap.put("e", "grey"); 
         characterColorMap.put("f", "grey"); 
         characterColorMap.put("g", "grey"); 
@@ -42,7 +42,5 @@ public class Letters {
     public String getLetColor(String letter){
         return characterColorMap.get(letter); 
     }
-
-
 
 } 

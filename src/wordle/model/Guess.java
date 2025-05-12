@@ -1,23 +1,11 @@
-/**
- * @author Thu Ngo 
- */
-
 package wordle.model;
 
-
-import wordle.model.Dictionary; 
-import wordle.view.Letters; 
-
+import wordle.view.Letters;
 
 public class Guess {
-    private String guess; 
-    private Letters letterColours = new Letters(); 
+    private Letters letterColours = new Letters();
 
-    public Letters getLetteColoursDict(){
-        return letterColours; 
-    }
-
-    public boolean isLetterInRightIndex(String guess){
-
+    public Letters getLetterColoursDict() {
+        return letterColours;
     }
 }

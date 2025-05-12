@@ -26,10 +26,7 @@ public class WordleController {
 
         JPanel keyboard = createKeyboard(); 
         frame.add(keyboard, BorderLayout.CENTER);
-        
-        // TODO: set the background colour for all the jpanels in the frame 
-        frame.getContentPane().setBackground(Color.YELLOW);
-
+      
         frame.setSize(600, 700);
         frame.setResizable(false);
         frame.setVisible(true);
@@ -60,11 +57,10 @@ public class WordleController {
         JPanel gridPanel = new JPanel(); 
         gridPanel.setBackground(Color.WHITE);
 
-        Square sampleGridSquare = new Square(); 
-        sampleGridSquare.setAnchorX(FRAME_WIDTH);
-        sampleGridSquare.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
+        Grid grid = new Grid(); 
+        grid.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
 
-        gridPanel.add(sampleGridSquare); 
+        gridPanel.add(grid); 
 
         return gridPanel; 
     }
@@ -77,6 +73,11 @@ public class WordleController {
         JPanel keyboardPanel = new JPanel(); 
         keyboardPanel.setBackground(Color.WHITE);
 
+        Keyboard keyboard = new Keyboard(); 
+        keyboard.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
+
+        keyboardPanel.add(keyboard); 
+        
         return keyboardPanel; 
     }
     public static void main(String[] args){
