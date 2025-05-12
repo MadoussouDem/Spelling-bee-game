@@ -3,11 +3,11 @@ package graphicsExample;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public class Main {
+    
     public Main() {
         JFrame f = new JFrame();
         f.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -24,7 +24,6 @@ public class Main {
         f.setResizable(false);
         f.setVisible(true);
     }
-
 
     public static void main(String[] args) {
         new Main();

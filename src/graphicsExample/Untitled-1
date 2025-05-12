@@ -1,0 +1,81 @@
+
+Display: 
+	#instance variables 
+	displayX
+	displayY
+	displayHoriSpacing 
+	displayVertiSpacing
+	displayHeight
+	displayWidth
+	
+
+	totalColours 
+	totalCharacters
+
+
+
+	#main function that manages when things are called and painted 
+	paintComponent()
+
+
+	# create a row of boxes with colours which is stored in a 2d array
+	# specified by another method called probably once
+	createARowOfBoxes(Graphics g, int number of rows)
+	
+
+	# update the characters stored in the 2D representation that stores all past guesses 
+	# and their associated colours 
+	# such that whenever a guess is called, this is triggered and then updates the 2d arrays 
+	# and then createARowOfBoxes or the initialisation of the individual classes are called 
+	# which then gets the most up to date version 
+
+	# this process can be achieved via listeners in the GUI, 
+	# where we can attach display as a listener to the guess method and whenever the 
+	# guess saved is changed, then it autmatically updates the diplayCharacters method 
+
+	update Colours and Characters(validGuess)
+		find the next available row in the 2d grid 
+		for every character in validGuess 
+			update the corresponding grid location in the 2d array for characters
+			get the associated colour from the Color Class in model 
+			update the grid location of the 2d array for colours 
+
+
+	# triggered when we actually want to display sth from the given array 
+	# display whatever is in the characters 2d grid 
+	display characters method() 
+		display whatever is in the characters grid 
+
+
+ %%
+	getters and setters for{
+		displayX
+		displayY
+		displayHoriSpacing 
+		displayVertiSpacing
+		displayHeight
+		displayWidth
+		}
+
+# postconditions: 
+# initialise the grid and then updates it with every guesses 
+# updates the colours and the letters 
+Squares 
+	1. inherits the instance variables that display left behind and overide it 
+	with its own dimensions 
+	
+	2. creates a bunch of boxes method which is called 
+	from within the constructure because thats how you 
+	initilise something that is of a child class 
+
+	3. inherits all of the update methods because it is essentially just actuating it 
+	because it is essentially just doing that 
+
+
+# postconditions: create a keyboard 
+Keyboard 
+	1. inherits all of the instance variables and then override it with its own 
+	2. has another 2d grid that represents the letters that it is displaying 
+	3. along with its associated colours 
+	4. initialiser method that basically create the keyboard
+	5. 		that has the boxes and the leters 
