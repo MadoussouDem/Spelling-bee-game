@@ -17,6 +17,11 @@ public class WordleDictionary {
         validWords = new HashSet<>();
     }
 
+    /**
+     * load the dictionary and 
+     * @param filePath
+     * @throws FileNotFoundException
+     */
     public void loadDictionary(String filePath) throws FileNotFoundException {
         File dictionaryFile = new File(filePath);
         Scanner scanner = new Scanner(dictionaryFile);

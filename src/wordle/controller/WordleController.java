@@ -21,8 +21,8 @@ public class WordleController {
         JPanel interactionRegion = createGuessPanel(); 
         frame.add(interactionRegion, BorderLayout.SOUTH); 
 
-        JPanel gridRegion = createGrid(); 
-        frame.add(gridRegion, BorderLayout.NORTH); 
+        // JPanel gridRegion = createGrid(); 
+        // frame.add(gridRegion, BorderLayout.NORTH); 
 
         JPanel keyboard = createKeyboard(); 
         frame.add(keyboard, BorderLayout.CENTER);
@@ -58,7 +58,7 @@ public class WordleController {
         gridPanel.setBackground(Color.WHITE);
 
         Grid grid = new Grid(); 
-        grid.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
+        grid.setPreferredSize(new Dimension(FRAME_WIDTH, 340));
 
         gridPanel.add(grid); 
 
@@ -74,8 +74,9 @@ public class WordleController {
         keyboardPanel.setBackground(Color.WHITE);
 
         Keyboard keyboard = new Keyboard(); 
-        keyboard.setPreferredSize(new Dimension(FRAME_WIDTH, FRAME_HEIGHT));
+        keyboard.setPreferredSize(new Dimension(FRAME_WIDTH, 400));
 
+        System.out.println("Creating Keyboard with size: " + keyboard.getPreferredSize());
         keyboardPanel.add(keyboard); 
         
         return keyboardPanel; 
