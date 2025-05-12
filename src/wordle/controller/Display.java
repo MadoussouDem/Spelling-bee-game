@@ -24,7 +24,7 @@ public class Display extends JComponent {
     private String[][] lettersGrid;  
     private Color[][] coloursGrid; 
 
-    private static final Font GLOBAL_FONT = new Font("Arial", Font.BOLD, 20); 
+    private Font font ; 
 
     // Constructor to initialise instance variables 
     public Display() {
@@ -43,6 +43,7 @@ public class Display extends JComponent {
         this.displayHeight = 50;
         this.horiSpacing = 5;
         this.vertiSpacing = 5;
+        this.font()
     }
 
     /**
@@ -301,6 +302,11 @@ public class Display extends JComponent {
 
     public Color[][] getColorsGrid(){
         return this.coloursGrid; 
+    }
+
+
+    public void setFont(Font font){
+        this.GLOBAL_FONT = font; 
     }
 } 
 

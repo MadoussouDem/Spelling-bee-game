@@ -35,10 +35,26 @@ public class Letters {
         characterColorMap.put("z", "grey"); 
     }
 
+    /**
+     * update the colors associated with each character 
+     * @param letter the letter that we want to update
+     * @param color the color that we want it to be associated with 
+     */
     public void updateColors(String letter, String color){
-        characterColorMap.put(letter, color); 
+        if (color.equals("grey")|| color.equals("yellow")||color.equals("green")){
+            characterColorMap.put(letter, color); 
+        }
+        else {
+            System.out.println("Attempt to add invalid color"); 
+
+        }
     }
 
+    /**
+     * get the colour associated with the letter passed in 
+     * @param letter the letter that we want to find the asosciated colour of 
+     * @return the string representation of the color
+     */
     public String getLetColor(String letter){
         return characterColorMap.get(letter); 
     }
