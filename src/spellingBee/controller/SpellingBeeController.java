@@ -1,38 +1,62 @@
 package spellingBee.controller;
 
 import java.util.Set;
-
-import spellingBee.model.Guess; 
+import spellingBee.model.Guess;
 import spellingBee.view.SpellingBeeView;
+import spellingBee.model.SpellingBeeDictionary;  // Fixed capitalization
+import javax.swing.*;
 
 public class SpellingBeeController {
     private final Guess guessModel;
     private final SpellingBeeView view;
+    private final SpellingBeeDictionary dictionary;
 
-    public SpellingBeeController(Guess model, SpellingBeeView view) {
-        this.guessModel = model;
-        this.view = view;
-        initializeGame();
-        setupEventHandlers();
+    // Main constructor that initializes everything
+    public SpellingBeeController() {
+        try {
+            // Initialize dictionary and select letters
+            this.dictionary = new SpellingBeeDictionary(true, 4);
+            this.dictionary.getPangrams();
+            this.dictionary.selectLetters();
+            
+            // Create model with dictionary
+            this.guessModel = new Guess(dictionary);
+            
+            // Create view
+            this.view = new SpellingBeeView();
+            
+            // Setup the game
+            initializeGame();
+            setupEventHandlers();
+            setupUI();
+            
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to initialize game", e);
+        }
     }
 
     private void initializeGame() {
-        // Initialize with sample letters (replace with actual letter generation later)
-        Set<Character> letters = Set.of('a', 'p', 'l', 'e', 'n', 'm', 'g');
-        guessModel.setAllowedLetters(letters);
-        guessModel.setCenterLetter('a');
+        // Get letters from dictionary
+        Set<Character> letters = Set.copyOf(dictionary.getSelectedLetters());
+        char centerLetter = dictionary.getCenterLetter();
         
-        // Update UI with initial letters
-        view.updateHoneycombLetters(letters, 'a');
-        view.updateCurrentWord(""); // Initialize empty guess display
+        // Initialize model
+        guessModel.setAllowedLetters(letters);
+        guessModel.setCenterLetter(centerLetter);
+        
+        // Initialize view
+        view.updateHoneycombLetters(letters, centerLetter);
+        view.updateCurrentWord("");
     }
 
     private void setupEventHandlers() {
+        // Delete handler
         view.setDeleteHandler(() -> {
             guessModel.deleteLastLetter();
             view.updateCurrentWord(guessModel.getCurrentGuess());
         });
 
+        // Submit handler
         view.setSubmitHandler(() -> {
             if (guessModel.submitGuess()) {
                 handleValidGuess();
@@ -42,28 +66,39 @@ public class SpellingBeeController {
         });
     }
 
+    private void setupUI() {
+        JFrame frame = new JFrame("Spelling Bee");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.add(view);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
     private void handleValidGuess() {
-        // Get the last submitted word (it's now in previousGuesses)
         String lastGuess = guessModel.getPreviousGuesses().get(
             guessModel.getPreviousGuesses().size() - 1
         );
         
-        // Update UI
         if (guessModel.isPangram(lastGuess)) {
             view.highlightPangram(lastGuess);
         } else {
             view.addFoundWord(lastGuess);
         }
         
-        // Reset for next guess
         view.updateCurrentWord("");
     }
 
-    // For keyboard input
-    public void processLetterInput(char letter) {
-        if (guessModel.getCurrentGuess().length() < 15) { // Reasonable length limit
-            guessModel.addLetter(letter);
-            view.updateCurrentWord(guessModel.getCurrentGuess());
-        }
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            try {
+                new SpellingBeeController();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, 
+                    "Error starting game: " + e.getMessage(), 
+                    "Error", 
+                    JOptionPane.ERROR_MESSAGE);
+            }
+        });
     }
 }

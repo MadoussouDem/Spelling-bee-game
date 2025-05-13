@@ -14,17 +14,17 @@ import java.util.Set;
  * Manages word validation, target word selection. 
  */
 
-public abstract class ProcessDictionary { 
+public abstract class processDictionary { 
     //file paths 
     private static final String COMMON_WORDS_PATH = "common_words.txt";
     private static final String FULL_DICTIONARY_PATH = "EnglishWords.txt";
 
-    // Word storage
-    private final Set<String> allEnglishWords;
-    private final List<String> potentialPangrams;
+    // Word storage - initialized directly
+    private final Set<String> allEnglishWords = new HashSet<>();
+    private final List<String> potentialPangrams = new ArrayList<>();
     
-    // Game-specific data
-    private final List<Character> selectedLetters;
+    // Game-specific data - initialized directly
+    private final List<Character> selectedLetters = new ArrayList<>();
     private Character centerLetter;
     private String targetWord;
     private final Random random = new Random();
@@ -34,14 +34,10 @@ public abstract class ProcessDictionary {
      * @param minWordLength Minimum word length to include
      * @throws FileNotFoundException if dictionary files are not found. 
     */
-    public ProcessDictionary(boolean prioritizeCommonWords, int minWordLength) throws FileNotFoundException {
-        allEnglishWords = new HashSet<>();
-        potentialPangrams = new ArrayList<>();
-        selectedLetters = new ArrayList<>();
-        
+    public processDictionary(boolean prioritizeCommonWords, int minWordLength) throws FileNotFoundException {
         if (prioritizeCommonWords) {
             loadDictionary(COMMON_WORDS_PATH, minWordLength);
-            loadDictionary(FULL_DICTIONARY_PATH, minWordLength); // Merge with full dictionary
+            loadDictionary(FULL_DICTIONARY_PATH, minWordLength);
         } else {
             loadDictionary(FULL_DICTIONARY_PATH, minWordLength);
         }
