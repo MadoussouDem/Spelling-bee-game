@@ -40,8 +40,6 @@ public class Guess {
         this.allowedLetters = Set.copyOf(dictionary.getLetters());
     }
 
-    // ========== CORE GAMEPLAY METHODS ========== //
-
     /**
      * Adds a letter to the current word being built
      * 
@@ -79,7 +77,7 @@ public class Guess {
         return false;
     }
 
-    // ========== VALIDATION METHODS ========== //
+    
 
     /**
      * Validates a word against all game rules
@@ -120,8 +118,6 @@ public class Guess {
         return true;
     }
 
-    // ========== PANGRAM DETECTION ========== //
-
     /**
      * Determines if a word is a pangram (uses all 7 letters)
      * 
@@ -142,7 +138,6 @@ public class Guess {
         return uniqueLetters.size() == 7;
     }
 
-    // ========== GETTERS/SETTERS ========== //
 
     /**
      * @return The current word being built

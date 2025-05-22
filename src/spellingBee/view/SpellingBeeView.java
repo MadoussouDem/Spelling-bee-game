@@ -167,12 +167,13 @@ public class SpellingBeeView extends JPanel {
         }
     }
 
-     /**
+    /**
      * Draws a hexagon at the specified position with given color and letter.
-     * @param g2d The graphics context to draw with
-     * @param x The x-coordinate of center
-     * @param y The y-coordinate of center
-     * @param color The fill color of the hexagon
+     * 
+     * @param g2d    The graphics context to draw with
+     * @param x      The x-coordinate of center
+     * @param y      The y-coordinate of center
+     * @param color  The fill color of the hexagon
      * @param letter The letter to display in the hexagon
      */
     private void drawHexagon(Graphics2D g2d, int x, int y, Color color, String letter) {
@@ -188,27 +189,28 @@ public class SpellingBeeView extends JPanel {
         g2d.setColor(TEXT_COLOR);
         g2d.draw(hexagon);
 
-        //Draw the letter centered in the hexagon
+        // Draw the letter centered in the hexagon
         String upperLetter = letter.toUpperCase();
         g2d.setFont(new Font("Arial", Font.BOLD, 30));
 
-        //Calculate text position for perfect centering
+        // Calculate text position for perfect centering
         FontMetrics fm = g2d.getFontMetrics();
         int textWidth = fm.stringWidth(upperLetter);
         g2d.drawString(upperLetter, x - textWidth / 2, y + (fm.getAscent() - fm.getDescent()) / 2);
     }
 
     /**
-     * Displays an error message that automatically disappears after 3 seconds.
+     * Displays an error message 
+     * 
      * @param message The error message to display
      */
     public void showError(String message) {
         errorLabel.setText(message);
-        new Timer(3000, e -> errorLabel.setText(" ")).start();//clear error after 3seconds
     }
 
     /**
      * Adds a found word to the list and updates the count.
+     * 
      * @param word The valid word to add
      */
     public void addFoundWord(String word) {
@@ -218,6 +220,7 @@ public class SpellingBeeView extends JPanel {
 
     /**
      * Adds a pangram to the list with a star indicator and updates count.
+     * 
      * @param word The pangram word to add
      */
     public void highlightPangram(String word) {
@@ -234,6 +237,7 @@ public class SpellingBeeView extends JPanel {
 
     /**
      * Handles word submission when user presses Enter.
+     * 
      * @param word The word to validate and process
      */
     private void submitWord(String word) {
@@ -257,29 +261,23 @@ public class SpellingBeeView extends JPanel {
     }
 
     /**
-     * Main method for testing the view independently.
-     * @param args Command line arguments (unused)
+     * Updates the honeycomb letters display.
+     * 
+     * @param letters      The set of allowed letters
+     * @param centerLetter The required center letter
      */
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            try {
-                SpellingBeeDictionary dictionary = new SpellingBeeDictionary();
-                dictionary.loadDictionary("spellingBee/EnglishWordstext");
-                dictionary.selectLetters();
-
-                Guess guessModel = new Guess(dictionary);
-
-                JFrame frame = new JFrame("Spelling Bee");
-                frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-                frame.add(new SpellingBeeView(dictionary, guessModel));
-                frame.pack();
-                frame.setLocationRelativeTo(null);
-                frame.setVisible(true);
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(null,
-                        "Error loading dictionary: " + e.getMessage(),
-                        "Error", JOptionPane.ERROR_MESSAGE);
-            }
-        });
+    public void updateHoneycombLetters(Set<Character> letters, char centerLetter) {
+        // Force a repaint of the honeycomb panel
+        honeycombPanel.repaint();
     }
+
+    /**
+     * Updates the current word display in the input area.
+     * 
+     * @param word The current word being formed
+     */
+    public void updateCurrentWord(String word) {
+        wordInput.setText(word);
+    }
+
 }

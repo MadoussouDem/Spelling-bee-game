@@ -11,15 +11,12 @@ import java.util.Set;
 
 /**
  * The SpellingBeeDictionary class manages the game's word dictionary,
- * including loading words from file, selecting game letters, and validating
- * words.
- * It also identifies pangrams (words using all 7 letters).
  */
 public class SpellingBeeDictionary {
-    // Stores all valid words that meet game criteria (length >=4, no hyphens, etc.)
+    // Stores all valid words that meet game criterias
     private final Set<String> validWords;
 
-    // Stores all words that are pangrams (use all 7 letters)
+    // Stores all words that are pangrams 
     private final List<String> pangrams;
 
     // The 7 letters selected for the current game
@@ -30,7 +27,6 @@ public class SpellingBeeDictionary {
 
     /**
      * Constructs a new empty dictionary.
-     * Words must be loaded using loadDictionary() before use.
      */
     public SpellingBeeDictionary() {
         validWords = new HashSet<>();
@@ -39,15 +35,15 @@ public class SpellingBeeDictionary {
     }
 
     /**
-     * Loads words from a dictionary file and populates validWords and pangrams
+     * Loads words from a dictionary file and upload them to validWords and pangrams
      * lists.
      * 
-     * @param filepath Path to the dictionary text file (one word per line)
+     * @param filepath Path to the EnglishWords.text file 
      * @throws FileNotFoundException If the dictionary file cannot be found
      */
     public void loadDictionary(String filepath) throws FileNotFoundException {
         // Get the dictionary file from resources
-        File dictionaryFile = new File(getClass().getResource("/EnglishWords.txt").getFile());
+        File dictionaryFile = new File(filepath);
         Scanner scanner = new Scanner(dictionaryFile);
 
         // Process each word in the dictionary
@@ -64,7 +60,7 @@ public class SpellingBeeDictionary {
 
                 validWords.add(word);
 
-                // Check if this word is a pangram (uses exactly 7 unique letters)
+                // Check if this word is a pangram 
                 Set<Character> uniqueLetters = new HashSet<>();
                 for (char c : word.toCharArray()) {
                     uniqueLetters.add(c);
@@ -87,6 +83,7 @@ public class SpellingBeeDictionary {
         if (pangrams.isEmpty()) {
             throw new IllegalStateException("No pangrams found in dictionary");
         }
+        letters.clear(); // Clear previous letters
 
         // Choose a random pangram to get our 7 letters from
         String pangram = pangrams.get(new Random().nextInt(pangrams.size()));
@@ -105,8 +102,18 @@ public class SpellingBeeDictionary {
     }
 
     /**
+     * @return The center letter that must be used in all words
+     */
+    public char getCenterLetter() {
+        if (centerLetter == null) {
+            throw new IllegalStateException("Letters not selected. Call selectLetters() first.");
+        }
+        return centerLetter;
+    }
+
+    /**
      * Validates whether a word meets all game rules:
-     * - Exists in dictionary
+     * - Exists in our dictionary
      * - Uses only the current game letters
      * - Contains the center letter
      * 
@@ -132,20 +139,11 @@ public class SpellingBeeDictionary {
         return hasCenter; // Must contain center letter
     }
 
-    // ========== GETTER METHODS ========== //
-
     /**
      * @return The list of 7 letters for the current game
      */
     public List<Character> getLetters() {
         return letters;
-    }
-
-    /**
-     * @return The center letter that must be used in all words
-     */
-    public Character getCenterLetter() {
-        return centerLetter;
     }
 
     /**

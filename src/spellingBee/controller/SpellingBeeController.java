@@ -1,69 +1,75 @@
+/*
+Hello professor Barbara, on line 21 of this file I have my path from my computer. If the code is not running on your computer it's 
+probably because the path is not the same. So you have to change the path to the one in your computer.*/
 package spellingBee.controller;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
-import spellingBee.model.Guess;
-import spellingBee.view.SpellingBeeView;
-import spellingBee.model.SpellingBeeDictionary;  // Fixed capitalization
 import javax.swing.*;
+import spellingBee.model.Guess;
+import spellingBee.model.SpellingBeeDictionary;
+import spellingBee.view.SpellingBeeView;
 
 public class SpellingBeeController {
     private final Guess guessModel;
     private final SpellingBeeView view;
     private final SpellingBeeDictionary dictionary;
 
-    // Main constructor that initializes everything
     public SpellingBeeController() {
         try {
-            // Initialize dictionary and select letters
-            this.dictionary = new SpellingBeeDictionary(true, 4);
-            this.dictionary.getPangrams();
-            this.dictionary.selectLetters();
-            
-            // Create model with dictionary
+            // Initialize core components
+            this.dictionary = new SpellingBeeDictionary();
+            this.dictionary.loadDictionary("C:/Users/madou/OneDrive/Desktop/cs225/spelling-bee-and-wordle-code-lat-baes/src/spellingBee/EnglishWords.txt"); // Explicit loading
+            dictionary.selectLetters();
             this.guessModel = new Guess(dictionary);
+
             
-            // Create view
-            this.view = new SpellingBeeView();
-            
-            // Setup the game
+            // Create view of the game
+            this.view = new SpellingBeeView(dictionary, guessModel);
+            view.updateCurrentWord("");
+
+            // Initialize game 
             initializeGame();
-            setupEventHandlers();
+
+            // Setup UI 
             setupUI();
-            
+
         } catch (Exception e) {
+            // Error reporting
+            String errorDetails = "Error during initialization:\n" +
+                    "Message: " + e.getMessage() + "\n" +
+                    "Cause: " + (e.getCause() != null ? e.getCause().getMessage() : "Unknown");
+
+            JOptionPane.showMessageDialog(null,
+                    errorDetails,
+                    "Initialization Error",
+                    JOptionPane.ERROR_MESSAGE);
+
+            // Print full stack trace for debugging
+            e.printStackTrace();
             throw new RuntimeException("Failed to initialize game", e);
         }
     }
 
     private void initializeGame() {
-        // Get letters from dictionary
-        Set<Character> letters = Set.copyOf(dictionary.getSelectedLetters());
-        char centerLetter = dictionary.getCenterLetter();
-        
-        // Initialize model
-        guessModel.setAllowedLetters(letters);
+        // Letters selection
+        dictionary.selectLetters(); // This now clears previous letters
+
+        // Get the selected letters 
+        List<Character> letters = dictionary.getLetters();
+        char centerLetter = dictionary.getCenterLetter(); // Now throws exception if not set
+
+        // Configure model
+        guessModel.setAllowedLetters(new HashSet<>(letters));
         guessModel.setCenterLetter(centerLetter);
-        
-        // Initialize view
-        view.updateHoneycombLetters(letters, centerLetter);
+
+        // Update view
+        view.updateHoneycombLetters(new HashSet<>(letters), centerLetter);
         view.updateCurrentWord("");
-    }
 
-    private void setupEventHandlers() {
-        // Delete handler
-        view.setDeleteHandler(() -> {
-            guessModel.deleteLastLetter();
-            view.updateCurrentWord(guessModel.getCurrentGuess());
-        });
-
-        // Submit handler
-        view.setSubmitHandler(() -> {
-            if (guessModel.submitGuess()) {
-                handleValidGuess();
-            } else {
-                view.showError("Invalid word! Must use center letter and be 4+ letters.");
-            }
-        });
+        // Reset game state
+        guessModel.reset();
     }
 
     private void setupUI() {
@@ -75,29 +81,16 @@ public class SpellingBeeController {
         frame.setVisible(true);
     }
 
-    private void handleValidGuess() {
-        String lastGuess = guessModel.getPreviousGuesses().get(
-            guessModel.getPreviousGuesses().size() - 1
-        );
-        
-        if (guessModel.isPangram(lastGuess)) {
-            view.highlightPangram(lastGuess);
-        } else {
-            view.addFoundWord(lastGuess);
-        }
-        
-        view.updateCurrentWord("");
-    }
-
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             try {
                 new SpellingBeeController();
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(null, 
-                    "Error starting game: " + e.getMessage(), 
-                    "Error", 
-                    JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null,
+                        "Critical error: " + e.getMessage(),
+                        "Startup Failure",
+                        JOptionPane.ERROR_MESSAGE);
+                System.exit(1);
             }
         });
     }
